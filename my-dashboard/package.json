@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@tailwindcss/line-clamp": "^0.4.4",
     "flowbite": "^3.1.2",
     "flowbite-react": "^0.12.7",
     "next": "15.4.6",

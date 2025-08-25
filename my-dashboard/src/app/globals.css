@@ -2,10 +2,16 @@
 
 :root {
   --bg: #e6e6e6;
-  --card: #111216;
   --text: #000000;
   --muted: #a3a3a3;
   --brand: #6ee7b7;
+}
+
+.dark {
+  --bg: #0b0f19;
+  --text: #f5f7fa;
+  --muted: #71717a;
+  --brand: #a78bfa;
 }
 
 body {

@@ -25,24 +25,32 @@ type StoreState = {
 export const useStore = create<StoreState>()(
   persist(
     (set, get) => ({
- 
       user: null,
       cart: { items: [] },
 
-  
       setUser: (u) => set({ user: u, cart: u.currentCart ?? { items: [] } }),
       logout: () => set({ user: null, cart: { items: [] } }),
 
-   
       addToCart: (product, qty = 1) => {
-        const items = get().cart.items;
-        const idx = items.findIndex((it) => it.product.id === product.id);
+        if (!product || typeof product.id !== "string") return;
+        const normProduct = { ...product, price: Number(product.price) || 0 };
+        const normQty = Math.max(1, Number(qty) || 1);
+
+        const current = (get().cart?.items ?? [])
+          .filter((it) => it && it.product && typeof it.product.id === "string")
+          .map((it) => ({
+            product: { ...it.product, price: Number(it.product.price) || 0 },
+            qty: Math.max(1, Number(it.qty) || 1),
+          }));
+
+        const idx = current.findIndex((it) => it.product.id === normProduct.id);
         const nextItems =
           idx >= 0
-            ? items.map((it, i) =>
-                i === idx ? { ...it, qty: it.qty + qty } : it
+            ? current.map((it, i) =>
+                i === idx ? { ...it, qty: it.qty + normQty } : it
               )
-            : [...items, { product, qty }];
+            : [...current, { product: normProduct, qty: normQty }];
+
         set({ cart: { items: nextItems } });
       },
 
@@ -76,7 +84,6 @@ export const useStore = create<StoreState>()(
 
       clearCart: () => set({ cart: { items: [] } }),
 
-  
       toggleFavorite: (productId) => {
         const user = get().user;
         if (!user) return;
@@ -88,7 +95,6 @@ export const useStore = create<StoreState>()(
         set({ user: { ...user, favorites: nextFavs } });
       },
 
-  
       checkoutMock: () => {
         const { user, cart } = get();
         if (!user || cart.items.length === 0) return;

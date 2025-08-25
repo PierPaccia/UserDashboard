@@ -10,7 +10,7 @@ export default function SearchInput({ className = "", ...props }: Props) {
       className={[
         "w-full rounded-lg border border-zinc-300 bg-white",
         "px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400",
-        "focus:outline-none focus:ring-2 focus:ring-emerald-500",
+        "focus:outline-none focus:ring-2 focus:ring-purple-500",
         className,
       ].join(" ")}
       {...props}

@@ -1,10 +1,10 @@
 import type { Product } from "./product";
 
 export type CartItem = {
-  product: Product; // l'intero prodotto
-  qty: number;      // quantità nel carrello
+  product: Product; 
+  qty: number;      
 };
 
 export type Cart = {
-  items: CartItem[]; // array di righe carrello
+  items: CartItem[]; 
 };
